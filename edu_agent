@@ -1,1 +1,31 @@
+# Install the library if you don't have it: pip install chempy
+from chempy import Substance
 
+def create_ion(formula_string, charge_int):
+    """
+    Creates a Substance object representing an ion and prints its info.
+
+    Args:
+        formula_string (str): The chemical formula (e.g., 'H2O', 'SO4').
+        charge_int (int): The formal charge of the ion (e.g., 1, -2).
+    """
+    # ChemPy uses mass number for the substance definition, which can be omitted
+    # to use the most common isotope.
+    substance_name = formula_string
+    substance = Substance.from_formula(substance_name, charge=charge_int)
+
+    print(f"--- Ion Generation Complete ---")
+    print(f"Formula (Neutral): {formula_string}")
+    print(f"Formal Charge: {charge_int}")
+    print(f"Ion Name: {substance.name}")
+    print(f"Molar Mass: {substance.molar_mass_str}")
+    print(f"Substance Key: {substance.unicode_name}")
+    print(f"Is an Ion: {substance.is_ion}")
+
+# Example 1: Hydronium ion
+create_ion('H3O', 1)
+
+print("\n" + "="*30 + "\n")
+
+# Example 2: Sulfate ion
+create_ion('SO4', -2)
